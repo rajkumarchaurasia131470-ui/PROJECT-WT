@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJSHOP Admin Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background for the overall page */
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: #d1d5db; /* gray-300 */
+            transition: all 0.2s ease;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-link:hover {
+            background-color: #4b5563; /* gray-700 */
+            color: #ffffff;
+        }
+        .sidebar-link.active {
+            background-color: #4f46e5; /* indigo-600 */
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .sidebar-link svg {
+            margin-right: 0.75rem;
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        .content-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb; /* Subtle border */
+        }
+        .placeholder-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 120px; /* Consistent height for product boxes */
+            width: 100%;
+            border: 2px dashed #a78bfa; /* purple-400 */
+            border-radius: 0.5rem;
+            background-color: #ede9fe; /* purple-50 */
+            color: #8b5cf6; /* purple-500 */
+            font-weight: 600;
+            text-align: center;
+            box-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Specific styles for the colorful header buttons */
+        .color-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .color-button.red { background-color: #ef4444; } /* red-500 */
+        .color-button.red:hover { background-color: #dc2626; } /* red-600 */
+        .color-button.blue { background-color: #3b82f6; } /* blue-500 */
+        .color-button.blue:hover { background-color: #2563eb; } /* blue-600 */
+        .color-button.green { background-color: #22c55e; } /* green-500 */
+        .color-button.green:hover { background-color: #16a34a; } /* green-600 */
+        .color-button.yellow { background-color: #eab308; } /* yellow-500 */
+        .color-button.yellow:hover { background-color: #ca8a04; } /* yellow-600 */
+
+        /* Responsive sidebar toggle */
+        @media (max-width: 767px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+                z-index: 50;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 40;
+            }
+            .overlay.open {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flex h-screen bg-gray-100">
+
+        <!-- Overlay for mobile sidebar --><div id="sidebar-overlay" class="overlay"></div>
+
+        <!-- Sidebar --><aside id="sidebar" class="sidebar w-64 bg-gray-800 text-gray-100 flex-shrink-0 p-4 space-y-4 transition-transform duration-300 ease-in-out md:translate-x-0">
+            <div class="flex items-center justify-between mb-6">
+                <div class="text-3xl font-extrabold text-white flex items-center">
+                    <svg class="w-8 h-8 mr-2 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="text-yellow-300">RAJSHOP</span>
+                </div>
+                <!-- Close button for mobile --><button id="sidebar-close" class="md:hidden text-gray-400 hover:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="sidebar-link active">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        Home
+                    </a></li>
+                    <li><a href="#" class="sidebar-link">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        Profile
+                    </a></li>
+                    <li><a href="#" class="sidebar-link">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.827 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.827 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.827-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.827-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Settings
+                    </a></li>
+                    <li><a href="#" class="sidebar-link">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 4v4m0 4v2"></path></svg>
+                        Profit
+                    </a></li>
+                    <li><a href="#" class="sidebar-link">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h-4v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2H0V6a2 2 0 012-2h12a2 2 0 012 2v10m-2 0h-4"></path></svg>
+                        Team
+                    </a></li>
+                    <li><a href="#" class="sidebar-link">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 8a8 8 0 01-8-8c0-1.052.179-2.067.5-3L3 7m3 3l3-3m-3 3l-3-3"></path></svg>
+                        Network
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area --><div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header --><header class="bg-white shadow-sm p-4 flex items-center justify-between z-10">
+                <div class="flex items-center">
+                    <!-- Mobile menu button --><button id="sidebar-toggle" class="text-gray-500 hover:text-gray-700 focus:outline-none md:hidden mr-4">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a7 7 0 01-7-7m0 0a7 7 0 017-7m0 7H8m4 0h4m-4-8v4m0 0H8m4 0h4" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content --><main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 space-y-8">
+                
+                <!-- Search and Action Buttons Section --><section class="content-card">
+                    <div class="flex flex-col md:flex-row items-center justify-between mb-6 space-y-4 md:space-y-0">
+                        <div class="relative w-full md:w-auto md:flex-grow mr-0 md:mr-4">
+                            <input type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap justify-center md:justify-end space-x-2">
+                            <button class="color-button red">File</button>
+                            <button class="color-button blue">Edit</button>
+                            <button class="color-button green">View</button>
+                            <button class="color-button yellow">Help</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="placeholder-box">Analytics Placeholder</div>
+                        <div class="placeholder-box">Orders Overview</div>
+                    </div>
+                </section>
+
+                <!-- Main Data & Activity Section --><section class="content-card">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Recent Activity</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                        <div class="placeholder-box bg-blue-50 border-blue-400 text-blue-700">New Users (50)</div>
+                        <div class="placeholder-box bg-green-50 border-green-400 text-green-700">Revenue ($1.2K)</div>
+                        <div class="placeholder-box bg-yellow-50 border-yellow-400 text-yellow-700">Pending Orders (12)</div>
+                        <div class="placeholder-box bg-red-50 border-red-400 text-red-700">Issues (3)</div>
+                    </div>
+
+                    <div class="mt-8 text-center md:text-left">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                        <button class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]">
+                            Manage Products
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Work Section --><section class="content-card">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Work Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="placeholder-box bg-gray-50 border-gray-300 text-gray-700">Tasks Pending</div>
+                        <div class="placeholder-box bg-gray-50 border-gray-300 text-gray-700">Team Collaboration</div>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <button class="px-6 py-3 bg-blue-500 text-white font-bold rounded-lg shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-[1.01]">
+                            View Reports
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarClose = document.getElementById('sidebar-close');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+        }
+
+        sidebarToggle.addEventListener('click', toggleSidebar);
+        sidebarClose.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        // Close sidebar if window resized to desktop from mobile
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) { // md breakpoint in Tailwind
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

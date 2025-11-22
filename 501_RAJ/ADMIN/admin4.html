@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJSHOP Shopping Cart</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f3f8; /* Soft background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .main-card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Extra rounded */
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.15); /* Soft, deep shadow */
+            max-width: 900px; /* Wider for desktop */
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #e2e8f0; /* Subtle border */
+        }
+
+        .header-section {
+            background-color: #4f46e5; /* Deep Indigo */
+            padding: 1.25rem 2rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+        }
+
+        .header-icon {
+            width: 1.75rem;
+            height: 1.75rem;
+            color: #e0e7ff; /* Lighter indigo for icons */
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .header-icon:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .total-section {
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid #e0e7ff; /* Light indigo border */
+            background-color: #f7f9fc; /* Slightly off-white */
+        }
+        .total-amount {
+            font-size: 2.5rem; /* Larger total amount */
+            font-weight: 800; /* Extra bold */
+            color: #1f2937; /* Dark gray for strong contrast */
+        }
+
+        .order-item-card {
+            background-color: #fefeff; /* Almost white */
+            border-radius: 1rem;
+            border: 1px solid #e0e7ff; /* Light blue border */
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex; /* Ensure inner content is flexible */
+            align-items: center; /* Vertically align content */
+        }
+        .order-item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #a5b4fc; /* Lighter indigo on hover */
+        }
+        
+        /* Gradient for the quantity bar */
+        .quantity-bar-fill {
+            height: 100%;
+            width: 70%; /* Example fill */
+            background: linear-gradient(90deg, #f87171, #ef4444); /* Red gradient */
+            border-radius: 0.25rem;
+            transition: width 0.3s ease;
+        }
+        .quantity-bar-container {
+            width: 120px; /* Fixed width for the bar */
+            height: 12px;
+            background-color: #e5e7eb; /* Light gray background */
+            border-radius: 0.25rem;
+            overflow: hidden;
+            margin-right: 0.75rem;
+        }
+
+        .product-image-placeholder {
+            min-width: 180px; /* Fixed width for image on larger screens */
+            height: 180px;
+            border: 2px dashed #9ca3af; /* Gray dashed border */
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        @media (max-width: 767px) {
+            .product-image-placeholder {
+                width: 100%; /* Full width on mobile */
+                height: 150px; /* Shorter height on mobile */
+                margin-top: 1rem;
+            }
+        }
+
+        .checkout-button {
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #4f46e5, #6366f1); /* Vibrant Indigo Gradient */
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 9999px; /* Pill shape */
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .checkout-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 25px -8px rgba(79, 70, 229, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-card">
+        <!-- Header --><div class="header-section">
+            <div class="flex items-center space-x-4">
+                <svg class="header-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <div class="flex items-center">
+                    <svg class="header-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="text-2xl font-extrabold ml-2 text-yellow-300">RAJSHOP</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <!-- Right side icons (more subtle) --><svg class="w-5 h-5 text-indigo-200 hover:text-white cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <svg class="w-5 h-5 text-indigo-200 hover:text-white cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+                </svg>
+                <svg class="w-5 h-5 text-indigo-200 hover:text-white cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+                <svg class="w-5 h-5 text-indigo-200 hover:text-white cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Total Section --><div class="total-section">
+            <h2 class="text-2xl font-bold text-gray-700 mb-2">Total</h2>
+            <p class="total-amount">$245.00</p>
+        </div>
+
+        <!-- Order Items Section --><div class="p-6 sm:p-8 space-y-6">
+            <h3 class="text-xl font-bold text-gray-800">Order</h3>
+
+            <!-- Individual Order Item Card --><div class="order-item-card flex flex-col md:flex-row items-center gap-6">
+                <!-- Order Details (Left/Top) --><div class="flex-grow flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+                    <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <div class="flex-grow">
+                        <p class="text-lg font-semibold text-gray-800">Wireless Earbuds Pro</p>
+                        <div class="flex items-center mt-2">
+                            <div class="quantity-bar-container">
+                                <div class="quantity-bar-fill" style="width: 70%;"></div>
+                            </div>
+                            <span class="text-gray-600 ml-2 font-medium">x3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Icons (Right/Bottom) --><div class="flex items-center space-x-4 ml-auto md:ml-0 mt-4 md:mt-0">
+                    <!-- Delete Icon --><button class="p-2 rounded-full bg-red-100 text-red-600 hover:bg-red-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Product Image Placeholder (Mobile: below details, Desktop: right of details) --><div class="product-image-placeholder ml-0 md:ml-6 mt-6 md:mt-0 flex-shrink-0">
+                    Product Image
+                </div>
+            </div>
+            <!-- End Individual Order Item Card --><!-- You can duplicate the 'order-item-card' div here for more products --></div>
+
+        <!-- Proceed to Checkout Button --><div class="p-6 sm:p-8 text-center bg-gray-50 border-t border-gray-200">
+            <button class="checkout-button">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+</body>
+</html>

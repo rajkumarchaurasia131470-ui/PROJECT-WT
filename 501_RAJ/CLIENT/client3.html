@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light background */
+            min-height: 100vh;
+        }
+        /* Custom Input Styles */
+        .profile-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            background-color: #ffffff;
+            transition: all 0.2s;
+        }
+        .profile-input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        /* Custom Select Styles updated for Indigo theme */
+        .profile-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 100%;
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            background-color: #ffffff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='%234f46e5' class='w-6 h-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em;
+            color: #374151;
+            transition: all 0.2s;
+        }
+        .profile-select:focus {
+            border-color: #4f46e5; /* indigo-600 */
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+        /* Dedicated class for the header logo styling */
+        .brand-logo {
+            color: #4f46e5; /* Indigo-600 */
+            width: 2rem;
+            height: 2rem;
+            margin-right: 0.5rem;
+        }
+        /* New style for the actual profile image */
+        .profile-pic-container {
+            position: relative;
+            width: 128px; /* w-32 */
+            height: 128px; /* h-32 */
+            border-radius: 9999px; /* rounded-full */
+            border: 4px solid #818cf8; /* indigo-400 */
+            background-color: #e0e7ff; /* indigo-100 */
+            overflow: hidden;
+            display: flex; /* For centering content if no image */
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers the circle */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="w-full max-w-6xl mx-auto bg-white shadow-xl rounded-lg my-8 p-6 sm:p-8">
+
+        <!-- Header --><header class="flex justify-between items-center pb-6 border-b-4 border-indigo-100 mb-8">
+            <div class="flex items-center">
+                <!-- Header Logo --><svg class="brand-logo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <h1 class="text-3xl font-bold text-indigo-700">My Profile</h1>
+            </div>
+            <!-- Hamburger Icon (Menu) --><button class="text-gray-600 hover:text-indigo-700 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Personal Information Section --><section class="mb-10">
+            <h2 class="text-2xl font-bold text-indigo-600 mb-6">Personal Information</h2>
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                <!-- Profile Picture Container with Image --><div class="profile-pic-container">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&h=100&q=80" alt="Profile Picture">
+                </div>
+                <!-- Name and Address Inputs --><div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 sr-only">Name</label>
+                        <input type="text" id="name" placeholder="John Doe" value="John Doe" class="profile-input font-medium">
+                    </div>
+                    <div>
+                        <label for="address" class="block text-sm font-medium text-gray-700 sr-only">Address</label>
+                        <input type="text" id="address" placeholder="123 Shopping Lane, City, 12345" value="123 Shopping Lane, City, 12345" class="profile-input font-medium">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Details Section --><section class="mb-10">
+            <h2 class="text-2xl font-bold text-indigo-600 mb-6">Order Details</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Order Detail Selects --><div class="space-y-4">
+                    <div>
+                        <label for="order-status-1" class="block text-sm font-medium text-gray-700 sr-only">Order Status 1</label>
+                        <div class="relative">
+                            <select id="order-status-1" class="profile-select">
+                                <option disabled>Select Order Status</option>
+                                <option selected>Processing</option>
+                                <option>Pending</option>
+                                <option>Shipped</option>
+                                <option>Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="order-status-2" class="block text-sm font-medium text-gray-700 sr-only">Order Status 2</label>
+                        <div class="relative">
+                            <select id="order-status-2" class="profile-select">
+                                <option disabled>Select Order Type</option>
+                                <option>Digital</option>
+                                <option selected>Physical</option>
+                                <option>Subscription</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="order-status-3" class="block text-sm font-medium text-gray-700 sr-only">Order Status 3</label>
+                        <div class="relative">
+                            <select id="order-status-3" class="profile-select">
+                                <option disabled>Select Payment Method</option>
+                                <option selected>Credit Card</option>
+                                <option>PayPal</option>
+                                <option>Bank Transfer</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Details (Right Side) --><div class="flex flex-col items-center justify-center md:justify-start md:items-start space-y-4 pt-8 md:pt-0">
+                    <h2 class="text-2xl font-bold text-indigo-600 mb-2 md:hidden">Team Details</h2>
+                    <div class="flex items-center space-x-4 w-full">
+                        <!-- Team Icon --><svg class="w-10 h-10 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <div class="flex-grow">
+                            <label for="team-details" class="block text-lg font-bold text-gray-700">Team Details</label>
+                            <div class="relative mt-2">
+                                <select id="team-details" class="profile-select">
+                                    <option disabled>Select Team</option>
+                                    <option selected>Support Team</option>
+                                    <option>Sales Team</option>
+                                    <option>Marketing Team</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Edit Profile Button --><div class="text-center mt-12">
+            <button class="px-10 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full shadow-xl shadow-indigo-300/50 transition duration-300 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                Update Profile
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

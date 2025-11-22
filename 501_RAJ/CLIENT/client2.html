@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9; /* Light gray background for the overall page */
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #4b5563; /* Gray text */
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            border-radius: 0.375rem; /* rounded-md */
+        }
+        .sidebar-link:hover {
+            background-color: #e0e7ff; /* Light blue background on hover */
+            color: #3b82f6; /* Blue text on hover */
+        }
+        .sidebar-link.active {
+            background-color: #3b82f6; /* Blue background for active link */
+            color: #ffffff; /* White text for active link */
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2), 0 2px 4px -1px rgba(59, 130, 246, 0.1);
+        }
+        .icon {
+            margin-right: 0.75rem;
+            width: 1.25rem; /* w-5 */
+            height: 1.25rem; /* h-5 */
+        }
+        .content-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+            padding: 1.5rem; /* p-6 */
+        }
+        .product-box {
+            background-color: #ffffff; /* White background for product boxes */
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.08); /* subtle shadow */
+            overflow: hidden; /* Hide overflowing images */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+            border: 1px solid #e5e7eb; /* Subtle border */
+        }
+        .product-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .product-box img {
+            width: 100%;
+            height: auto;
+            max-height: 120px; /* Limit image height for smaller boxes */
+            object-fit: contain; /* Ensure image fits without cropping */
+            margin-bottom: 0.75rem;
+        }
+        /* Specific image height for the larger laptop box */
+        .product-box.large-image img {
+            max-height: 180px; /* Taller for the laptop image */
+        }
+
+        .product-box .title {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95rem;
+            line-height: 1.2;
+            min-height: 2.4em; /* Ensure consistent height for titles */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-box .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #10b981; /* Green price */
+            margin-top: 0.5rem;
+        }
+
+        /* Colorful button styles */
+        .color-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+            border: 1px solid transparent; /* default */
+        }
+        .color-button.red {
+            background-color: #ef4444; /* red-500 */
+            color: white;
+            border-color: #dc2626; /* red-600 */
+        }
+        .color-button.red:hover { background-color: #dc2626; } /* red-600 */
+        .color-button.blue {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+            border-color: #2563eb; /* blue-600 */
+        }
+        .color-button.blue:hover { background-color: #2563eb; } /* blue-600 */
+        .color-button.green {
+            background-color: #10b981; /* green-500 */
+            color: white;
+            border-color: #059669; /* green-600 */
+        }
+        .color-button.green:hover { background-color: #059669; } /* green-600 */
+        .color-button.yellow {
+            background-color: #f59e0b; /* yellow-500 */
+            color: white;
+            border-color: #d97706; /* yellow-600 */
+        }
+        .color-button.yellow:hover { background-color: #d97706; } /* yellow-600 */
+
+        /* Responsive Sidebar Styling */
+        @media (max-width: 767px) {
+            .sidebar-mobile {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+                z-index: 50;
+                transition: transform 0.3s ease-in-out;
+            }
+            .sidebar-mobile.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <!-- Overlay for mobile when sidebar is open --><div id="sidebar-overlay" class="hidden fixed inset-0 bg-black opacity-50 z-40 md:hidden"></div>
+
+    <!-- Sidebar --><aside id="sidebar" class="w-64 bg-white shadow-lg p-6 flex flex-col sidebar-mobile md:translate-x-0 md:static">
+        <div class="mb-8 flex items-center">
+            <!-- Close button for mobile sidebar -->
+            <button id="close-menu" class="text-gray-600 focus:outline-none md:hidden">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <span class="ml-4 text-xl font-semibold text-gray-800">Menu</span>
+        </div>
+        <nav class="flex-grow">
+            <ul>
+                <li><a href="#" class="sidebar-link active">
+                    <!-- Home Icon --><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"></path>
+                    </svg>
+                    Home
+                </a></li>
+                <li><a href="#" class="sidebar-link">
+                    <!-- Profile Icon --><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    Profile
+                </a></li>
+                <li><a href="#" class="sidebar-link">
+                    <!-- Settings Icon --><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Settings
+                </a></li>
+                <li><a href="#" class="sidebar-link">
+                    <!-- Profit Icon --><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M18 14V6M6 18h8a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    Profit
+                </a></li>
+                <li><a href="#" class="sidebar-link">
+                    <!-- Team Icon --><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h2a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h2m3-2v2m0-11V6m0 6V4m-6 8h10m-6-4v2m0-3v3"></path>
+                    </svg>
+                    Team
+                </a></li>
+                <li><a href="#" class="sidebar-link">
+                    <!-- Network Icon --><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 21a2.25 2.25 0 01-2.25-2.25V4.5A2.25 2.25 0 018.25 2.25h8.5a2.25 2.25 0 012.25 2.25v14.25a2.25 2.25 0 01-2.25 2.25H8.25z"></path>
+                    </svg>
+                    Network
+                </a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area --><div class="flex-1 flex flex-col">
+        <!-- Header --><header class="bg-white shadow-sm p-4 flex items-center justify-between z-10">
+            <div class="flex items-center">
+                <!-- Mobile Menu Button --><button id="menu-toggle" class="text-gray-600 focus:outline-none md:hidden">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <h1 class="text-3xl font-bold text-gray-800 ml-4 md:ml-0">Dashboard</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Camera Icon --><button class="text-gray-600 hover:text-gray-800">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+                <!-- Microphone Icon --><button class="text-gray-600 hover:text-gray-800">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-14 0v-1a7 7 0 1114 0v1z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19h6v3a2 2 0 01-2 2H11a2 2 0 01-2-2v-3z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Body --><main class="flex-1 p-8 space-y-8">
+            <!-- Top Content Section --><div class="content-card">
+                <div class="flex items-center mb-4 space-x-4">
+                    <div class="relative flex items-center">
+                        <input type="text" placeholder="Search"
+                               class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700" />
+                        <svg class="absolute left-3 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="color-button red">File</button>
+                        <button class="color-button blue">Edit</button>
+                        <button class="color-button green">View</button>
+                        <button class="color-button yellow">Help</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="product-box bg-red-50">
+                        <img src="https://images.unsplash.com/photo-1606107557195-cbce669e4853?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Classic Leather Shoes" class="w-full h-32 object-contain mb-2 rounded-md">
+                        <div class="title">Classic Leather Shoes</div>
+                        <div class="price">$95.00</div>
+                    </div>
+                    <div class="product-box bg-blue-50">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1999&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Elegant Silver Watch" class="w-full h-32 object-contain mb-2 rounded-md">
+                        <div class="title">Elegant Silver Watch</div>
+                        <div class="price">$120.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Content Section --><div class="content-card">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="product-box large-image bg-green-50 md:col-span-2">
+                        <img src="https://images.unsplash.com/photo-1546875971-d64e43e2f5b4?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Stylish Handbag" class="w-full h-48 object-contain mb-4 rounded-md">
+                        <div class="title">Stylish Leather Handbag</div>
+                        <div class="price">$180.00</div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="product-box bg-yellow-50">
+                            <!-- Corrected image source for headphones -->
+                            <img src="https://images.unsplash.com/photo-1545129139-1dee7420a463?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Premium Wireless Headphones" class="w-full h-24 object-contain mb-2 rounded-md">
+                            <div class="title">Premium Wireless Headphones</div>
+                            <div class="price">$150.00</div>
+                        </div>
+                        <div class="product-box bg-purple-50">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06f2e0?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Modern Smart Speaker" class="w-full h-24 object-contain mb-2 rounded-md">
+                            <div class="title">Modern Smart Speaker</div>
+                            <div class="price">$89.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Section --><div class="flex items-center space-x-4">
+                <h3 class="text-2xl font-semibold text-gray-800">Work</h3>
+                <button class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-md transition duration-200 ease-in-out">
+                    Button
+                </button>
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            // Toggles the 'open' class on the sidebar
+            sidebar.classList.toggle('open');
+            // Toggles the 'hidden' class on the overlay
+            sidebarOverlay.classList.toggle('hidden');
+            // Toggles body overflow to prevent background scrolling
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        // Event listeners for opening and closing the sidebar
+        if (menuToggle) {
+            menuToggle.addEventListener('click', toggleSidebar);
+        }
+        if (closeMenu) {
+            closeMenu.addEventListener('click', toggleSidebar);
+        }
+        if (sidebarOverlay) {
+            sidebarOverlay.addEventListener('click', toggleSidebar);
+        }
+    });
+</script>
+</body>
+</html>

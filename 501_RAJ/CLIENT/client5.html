@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You for Your Order</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light background */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Custom progress bar style */
+        .progress-bar-container {
+            width: 80px;
+            height: 8px;
+            background-color: #e5e7eb; /* gray-200 */
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #22c55e; /* green-500, example color for "Done" */
+            width: 75%; /* Example: 75% progress */
+            border-radius: 4px;
+        }
+        /* Style for custom select arrow */
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: ' ';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            width: 8px;
+            height: 8px;
+            border-bottom: 2px solid #9ca3af;
+            border-right: 2px solid #9ca3af;
+            pointer-events: none;
+        }
+        .select-wrapper input {
+            padding-right: 2.5rem; /* Make space for the custom arrow */
+        }
+
+        /* Specific styles for checked/confirmation elements */
+        .checked-icon {
+            color: #22c55e; /* green-500 */
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="w-full max-w-4xl mx-auto bg-white shadow-xl rounded-lg my-8 p-6 sm:p-8">
+
+        <!-- Header - Now colorful --><header class="flex justify-between items-center bg-indigo-600 p-4 rounded-t-lg -mx-6 -mt-6 mb-8 shadow-md">
+            <div class="flex items-center space-x-4">
+                <a href="#" class="focus:outline-none text-indigo-100 hover:text-white transition"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg></a>
+                <a href="#" class="focus:outline-none text-indigo-100 hover:text-white transition"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.568.346 1.2.518 1.83.518z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg></a>
+                <a href="#" class="focus:outline-none text-indigo-100 hover:text-white transition"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg></a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="#" class="focus:outline-none text-indigo-100 hover:text-white transition"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 12H6" /></svg></a>
+                <button class="focus:outline-none text-indigo-100 hover:text-white transition"><svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+            </div>
+        </header>
+
+        <!-- Main Thank You Message --><section class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-800 leading-tight">Thank you for Your Order</h1>
+        </section>
+
+        <!-- Details Section --><section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+            <!-- Left Column: Order Done & Rating --><div class="space-y-6">
+                <div class="flex items-center space-x-4">
+                    <p class="text-lg font-semibold text-gray-700">Order Done</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <span class="text-green-600 font-semibold">75%</span>
+                </div>
+                <!-- Rating Stars --><div class="flex items-center space-x-1">
+                    <svg class="w-6 h-6 fill-current text-yellow-500" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="w-6 h-6 fill-current text-yellow-500" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="w-6 h-6 fill-current text-yellow-500" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="w-6 h-6 fill-current text-gray-300" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="w-6 h-6 fill-current text-gray-300" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+            </div>
+
+            <!-- Right Column: Delivery & Customer Details with Checkmarks --><div class="space-y-6">
+                <!-- Delivery Details --><div class="flex items-center space-x-4">
+                    <p class="text-lg font-semibold text-gray-700">Delivery Details</p>
+                    <div class="relative flex-grow">
+                        <input type="text" value="Tracking ID: #12345" class="w-full pl-4 pr-10 py-2 border border-green-500 rounded-lg bg-green-50 text-green-800 font-medium focus:outline-none focus:ring-2 focus:ring-green-600 cursor-default" readonly>
+                        <svg class="checked-icon absolute right-3 top-1/2 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Customer Details --><div class="flex items-center space-x-4">
+                    <p class="text-lg font-semibold text-gray-700">Customer Details</p>
+                    <div class="relative flex-grow">
+                        <input type="text" value="View details" class="w-full pl-10 pr-10 py-2 border border-green-500 rounded-lg bg-green-50 text-green-800 font-medium focus:outline-none focus:ring-2 focus:ring-green-600 cursor-default" readonly>
+                        <svg class="w-6 h-6 absolute left-3 top-1/2 transform -translate-y-1/2 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <svg class="checked-icon absolute right-3 top-1/2 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continue Shopping Button --><div class="text-center mt-12">
+            <button class="px-10 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-indigo-300/50 transition duration-300 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                Continue Shopping
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>
